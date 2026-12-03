@@ -1735,6 +1735,8 @@
 //  03.33.01  IM - Nov 25, 2026         - Defect repairs:
 //                                          - Fixed a bug in the mass transfer code (introduced in 03.30.00) that could lead to accretors gaining mass during mass transfer (see issue #1512)
 //                                          - Corrected the treatment of He star SNe to match Hurley+ 2000 and be consistent with other SN treatments (see issue #1511)
+//  03.33.02  IM - Dec 03, 2026         - Defect repair:
+//                                          - Revert D change in the Mc-L fit to Hurley prescription
 
 
 // Version string format is MM.mm.rr, where
@@ -1746,7 +1748,7 @@
 // if MM is incremented, set mm and rr to 00, even if defect repairs and minor enhancements were also made
 // if mm is incremented, set rr to 00, even if defect repairs were also made
 
-const std::string VERSION_STRING = "03.33.01";
+const std::string VERSION_STRING = "03.33.02";
 
 
 # endif // __changelog_h__
