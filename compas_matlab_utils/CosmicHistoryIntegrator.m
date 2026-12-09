@@ -297,7 +297,7 @@ function [SFR,Zvec,Zweight]=Metallicity(zvec,minZ,maxZ)
         dPdlogZ=dPdlogZ./(sum(dPdlogZ,1)*dlogZ);    %normalise
         for(i=1:length(Zvec))
             index=find(exp(logZvec)>=Zvec(i), 1, 'first');
-            Zweight(:,i)=dPdlogZ(index,:)./PdrawZ; %weight is desired over sampled probabiluty
+            Zweight(:,i)=dPdlogZ(index,:)./PdrawZ; %weight is desired over sampled probability
         end;
     else    %relevant for single-metallicity runs -- just give all binaries the same unit weight
         Zvec=minZ;

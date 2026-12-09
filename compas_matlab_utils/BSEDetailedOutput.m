@@ -74,6 +74,6 @@ if((type1(i)==13 || type1(i)==14) && (type2(i)==13 || type2(i)==14) ),
         '      ', num2str(mass2(i)), '      ', num2str(type2(i))]);
 end;
 
-figure(1), plot(time,  mass1, 'LineWidth', 3),  set(gca,'FontSize',20), xlabel('Time, Myr'), ylabel('Total mass 1, M_o')
+figure(1), plot(time,  mass1, time, massHe1, time, massCO1, 'LineWidth', 3),  set(gca,'FontSize',20), xlabel('Time, Myr'), ylabel('Mass 1, M_o'), legend('Total', 'He', 'CO')
 %figure(2), scatter(time,  radius1, 30, type1, 'filled'),  set(gca,'FontSize',20), xlabel('Time, Myr'), ylabel('Radius 1, R_o')
 figure(2), plot(time, radius2, 'b', time, RL2, 'r'); set(gca,'FontSize',20), xlabel('Time, Myr'), ylabel('Radius, R_o'), legend('R_2', 'RL_2')
