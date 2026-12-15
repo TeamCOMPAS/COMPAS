@@ -1703,9 +1703,42 @@
 //                                          - Fixed HeSDs not being recorded in the Supernovae logs (mentioned in issue 1350).
 //  03.29.04  IM - April 19, 2026       - Enhancement:
 //                                          - Corrected the M&M NS remnant mass prescription to never return a remnant mass larger than the CO core mass (see issue #1468)
-//  03.29.05  AG - May 26, 2026          - Defect repair:
-//                                       - Fix for generalized issue #1378: reinstate "false" fallback option for SN kick angle options (mistakenly changed to "true" in v03.00.00)
-//
+//  03.29.05  AG - May 26, 2026         - Defect repair:
+//                                          - Fix for generalized issue #1378: reinstate "false" fallback option for SN kick angle options (mistakenly changed to "true" in v03.00.00)
+//  03.29.06  DH - September 23, 2026    - Defect repair:
+//                                       - Fix for issue #1484: reversed interpolation factors for mass transfer stability with Ge's model q_crit, in MainSequence and HeMS
+//  03.30.00  IM - Sep 23, 2026         - Enhancement:
+//                                          - Include the possibility of pulsational (L/M threshold) mass loss in the middle of a thermal-timescale mass transfer episode that removes entire envelope
+//                                          - Add option (MIN) to lose specific angular momentum during non-conservative mass transfer that is the smaller of isotropic re-emission and Jeans mode mass loss
+//                                      - Defect repair:
+//                                          - Corrected orbital separation re-computation following pulsational (L/M threshold) mass loss
+//  03.31.00  AG - Nov 01, 2026         - Enhancement:
+//                                          Added a post-common-envelope circumbinary disk (CBD) framework – disabled by default - based on the formalism
+//                                          described in Grichener et al. (2026). The framework assumes that after common-envelope
+//                                          evolution (CEE), a fraction of the pre-RLOF envelope mass and the binary's total angular
+//                                          momentum (AM) might remain available for CBD formation.  If the available AM suffices to support a CBD of the retained mass, one is formed.
+//                                          The CBD is then accreted back by the binary, with the evolution based on spindler-c (*), modified to account for the Eddington accretion limit.
+//                                          Non-accreted material is assumed to be lost in winds carrying the accretor's specific orbital angular momentum.
+//                                          CBD related output is written in a new file called BSE_Circumbinary_Disks.
+//                                          Main user options:
+//                                            --circumbinary-disk enables the CBD framework
+//                                            --circumbinary-disk-beta controls the likelihood of CBD formation
+//                                            --circumbinary-disk-envelope-mass-fraction-supplied controls the CBD mass
+//                                            --circumbinary-disk-eddington-mode controls the Eddington-limited accretion prescription
+//                                            --post-common-envelope-eccentricity-prescription controls the post-CEE eccentricity (non-zero values tend to be significantly increased by the CBD-binary interaction)
+//                                          See documentation for more information on the available options.
+//                                          (*) https://github.com/ruggero-valli/spindler-c, installation required to use the CBD module
+//  03.32.00  IM - Nov 20, 2026         - Enhancement:
+//                                          Changed default behaviour of mass losing and mass gaining MS stars to the BRCEK prescription
+//  03.33.00  IM - Nov 20, 2026         - Enhancement:
+//                                          Changed the calculation of the SSE D parameter (above Eq. 39 in Hurley+ 2000) to allow for smooth transitions with mass and prevent excessively high base of the AGB CO core masses for massive stars
+//  03.33.01  IM - Nov 25, 2026         - Defect repairs:
+//                                          - Fixed a bug in the mass transfer code (introduced in 03.30.00) that could lead to accretors gaining mass during mass transfer (see issue #1512)
+//                                          - Corrected the treatment of He star SNe to match Hurley+ 2000 and be consistent with other SN treatments (see issue #1511)
+//  03.33.02  IM - Dec 03, 2026         - Defect repair:
+//                                          - Revert D change in the Mc-L fit to Hurley prescription
+
+
 // Version string format is MM.mm.rr, where
 //
 // MM is the MAJOR release number: this should be incremented whenever major new functionality is introduced
@@ -1715,7 +1748,7 @@
 // if MM is incremented, set mm and rr to 00, even if defect repairs and minor enhancements were also made
 // if mm is incremented, set rr to 00, even if defect repairs were also made
 
-const std::string VERSION_STRING = "03.29.05";
+const std::string VERSION_STRING = "03.33.02";
 
 
 # endif // __changelog_h__
