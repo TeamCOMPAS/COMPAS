@@ -158,7 +158,7 @@ def create_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--replace",
-        type=bool,
+        type=lambda value: value.lower() in ("true", "1", "yes"),
         help="Sample with or without replacement.",
         default=False,
     )
@@ -166,7 +166,7 @@ def create_parser() -> argparse.ArgumentParser:
         "--seed_group",
         type=str,
         help="Group to get binary seed list to sample from.",
-        default="Run Details",
+        default="BSE_System_Parameters",
     )
     parser.add_argument(
         "--seed_key",

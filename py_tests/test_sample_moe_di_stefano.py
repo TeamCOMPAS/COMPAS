@@ -11,3 +11,8 @@ def test_generate_MoeDiStefano_gridfile(tmp_path):
     assert os.path.exists(fname)
     # TODO: ask reinhold if there is a way to check the contents
     # TODO: ask reinhold how to allow createParameterDistributionsAndSampler to be run with smaller grid-points
+
+
+def test_parse_args_testing_flag():
+    assert sampleMoeDiStefano.parse_args(["--testing", "False"])["testing"] is False
+    assert sampleMoeDiStefano.parse_args(["--testing", "True"])["testing"] is True

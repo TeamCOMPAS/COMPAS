@@ -1,7 +1,7 @@
 import numpy as np
 import h5py
 from .gpu_utils import xp
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 from ..totalMassEvolvedPerZ import (
     analytical_star_forming_mass_per_binary_using_kroupa_imf,
@@ -62,7 +62,11 @@ class BinaryPopulation:
             m1_max: float = None,
             m2_min: float = None,
             binary_fraction: float = 0.7,
+            sampled_logZ_range: Optional[Tuple[float, float]] = None,
     ):
+        # Range of ln(Z) sampled in the COMPAS simulation (all systems, not only DCOs)
+        self.sampled_logZ_range = sampled_logZ_range
+
         # Population selection
         self.dcos_included = dcos_included
         if not any([x in VALID_DCO_TYPES for x in dcos_included]):
@@ -143,6 +147,7 @@ class BinaryPopulation:
             m1_max=m1_max,
             m2_min=m2_min,
             binary_fraction=binary_fraction,
+            sampled_logZ_range=(float(np.log(np.min(z_zams))), float(np.log(np.max(z_zams)))),
         )
 
     @staticmethod
@@ -243,6 +248,7 @@ class BinaryPopulation:
             m1_max=self.m1_max,
             m2_min=self.m2_min,
             binary_fraction=self.binary_fraction,
+            sampled_logZ_range=self.sampled_logZ_range,
         )
 
     @property

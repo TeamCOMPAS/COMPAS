@@ -40,3 +40,9 @@ def test_argparser(capsys):
         h5sample.parse_args(["-h"])
     output = capsys.readouterr().out
     assert "Sample an COMPAS h5 file" in output
+
+
+def test_h5sample_cli_defaults():
+    assert h5sample.parse_args(["file"]).seed_group == "BSE_System_Parameters"
+    assert h5sample.parse_args(["file", "--replace", "False"]).replace is False
+    assert h5sample.parse_args(["file", "--replace", "True"]).replace is True
