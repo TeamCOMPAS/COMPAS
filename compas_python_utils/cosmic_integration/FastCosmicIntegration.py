@@ -45,7 +45,7 @@ def calculate_redshift_related_params(max_redshift=10.0, max_redshift_detection=
 
     # create a list of redshifts and record lengths
     redshifts = np.arange(0, max_redshift + redshift_step, redshift_step)
-    n_redshifts_detection = int(max_redshift_detection / redshift_step)
+    n_redshifts_detection = int(round(max_redshift_detection / redshift_step))
 
     # convert redshifts to times and ensure all times are in Myr
     times = cosmology.age(redshifts).to(u.Myr).value
@@ -188,8 +188,8 @@ def find_formation_and_merger_rates(n_binaries, redshifts, times, time_first_SF,
     # interpolate times and redshifts for conversion
     times_to_redshifts = interp1d(times, redshifts)
 
-    # make note of the first time at which star formation occurred
-    age_first_sfr = time_first_SF
+    # make note of the first time at which star formation occurred (the rates are only known up to max(redshifts))
+    age_first_sfr = max(time_first_SF, times[-1])
 
     # go through each binary in the COMPAS data
     for i in range(n_binaries):
@@ -589,7 +589,7 @@ def append_rates(path, detection_rate, formation_rate, merger_rate, redshifts, C
             print('fine_binsize', fine_binsize)
             #Assuming your crude redshift bin is made up of an integer number of fine z-bins!!!
             i_per_crude_bin = redshift_binsize/fine_binsize 
-            i_per_crude_bin = int(i_per_crude_bin)
+            i_per_crude_bin = int(round(i_per_crude_bin))
 
             ###################
             # convert crude redshift bins to volumnes and ensure all volumes are in Gpc^3
@@ -914,7 +914,7 @@ def main():
     # Append your freshly calculated merger rates to the hdf5 file
     start_append = time.time()
     if args.append_rates:
-        n_redshifts_detection = int(args.max_redshift_detection / args.redshift_step)
+        n_redshifts_detection = int(round(args.max_redshift_detection / args.redshift_step))
         append_rates(args.path, detection_rate, formation_rate, merger_rate, redshifts, COMPAS, n_redshifts_detection,
                      maxz=args.max_redshift_detection, sensitivity=args.sensitivity, dco_type=args.dco_type,
                      mu0=args.mu0, muz=args.muz, sigma0=args.sigma0, sigmaz=args.sigmaz, alpha=args.alpha,

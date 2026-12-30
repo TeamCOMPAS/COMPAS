@@ -2,7 +2,7 @@ import h5py
 import numpy as np
 import pytest
 
-from compas_python_utils.cosmic_integration import FastCosmicIntegration
+from compas_python_utils.cosmic_integration import ClassCOMPAS, FastCosmicIntegration
 from compas_python_utils.cosmic_integration.binned_cosmic_integrator.binary_population import generate_mock_population
 from compas_python_utils.cosmic_integration.binned_cosmic_integrator.detection_matrix import DetectionMatrix
 
@@ -58,3 +58,23 @@ def test_detection_matrix_bootstrap_max_detectable_redshift(mock_population, tmp
     high_z = matrix.redshift_bins > 1.05
     assert matrix.rate_matrix[:, high_z].sum() > 0
     assert matrix.bootstrapped_rate_matrices[0][:, high_z].sum() > 0
+
+
+def test_max_redshift_below_first_star_formation(mock_population):
+    rates, *_ = FastCosmicIntegration.find_detection_rate(mock_population, max_redshift=5, redshift_step=0.01)
+    assert rates.sum() > 0
+
+
+def test_wdbh_mask(mock_population):
+    with h5py.File(mock_population, "r+") as f:
+        f["BSE_Double_Compact_Objects"]["Stellar_Type(1)"][:3] = 11
+    data = ClassCOMPAS.COMPASData(mock_population, suppress_reminder=True)
+    data.setCOMPASDCOmask(types="WDBH")
+    assert data.DCOmask.sum() == 3
+
+
+def test_calculate_redshift_related_params_rounding():
+    _, n_redshifts_detection, *_ = FastCosmicIntegration.calculate_redshift_related_params(
+        max_redshift=2.0, max_redshift_detection=0.29, redshift_step=0.01
+    )
+    assert n_redshifts_detection == 29
