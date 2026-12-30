@@ -135,6 +135,9 @@ def _find_merger_rates(
 
         will_merge = idx_earliest_tform > 0
 
+        # reset the rates of the previous binary
+        merger_rate[:] = 0
+
         if will_merge:
             # work out the redshift at the time of formation
             z_of_formation = times_to_redshifts(time_of_formation[:idx_earliest_tform - 1])
@@ -143,8 +146,6 @@ def _find_merger_rates(
             if idx_earliest_tform > idx_max_z:
                 idx_earliest_tform = idx_max_z + 1
             merger_rate[:idx_earliest_tform - 1] = formation_rate[z_of_formation_index][:idx_max_z]
-        else:
-            merger_rate[:] = 0
 
         # get bin indices for Mc and eta
         eta_index = xp.digitize(COMPAS_eta[i], snr_eta_bins, right=True)

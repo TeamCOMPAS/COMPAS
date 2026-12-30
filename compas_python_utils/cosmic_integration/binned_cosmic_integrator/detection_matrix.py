@@ -69,7 +69,12 @@ class DetectionMatrix:
     ) -> "DetectionMatrix":
 
         dco_population = BinaryPopulation.from_compas_h5(compas_path, dcos_included=dcos_included)
-        cosmological_model = CosmologicalModel(**cosmological_parameters)
+        # the probability of drawing a metallicity in COMPAS follows from the sampled metallicity range (unless overridden)
+        min_logZ, max_logZ = dco_population.sampled_logZ_range
+        metallicity_range = dict(
+            min_observed_log_metallicity=min_logZ, max_observed_log_metallicity=max_logZ
+        ) if min_logZ < max_logZ else dict()
+        cosmological_model = CosmologicalModel(**{**metallicity_range, **cosmological_parameters})
         snr_grid = SNRGrid(sensitivity=sens)
 
         sorted_idx = xp.argsort(dco_population.chirp_mass)
@@ -101,19 +106,22 @@ class DetectionMatrix:
             outdir=outdir,
             n_systems=dco_population.n_systems,
             n_dcos=dco_population.n_dcos,
+            sens=sens,
+            dcos_included=dcos_included,
         )
 
         if n_bootstrapped_matrices > 0:
             mycls.compute_bootstrapped_rate_matrices(
                 dco_population, cosmological_model, snr_grid,
-                n_bootstrapped_matrices
+                n_bootstrapped_matrices,
+                max_detectable_redshift=max_detectable_redshift,
             )
 
         if save_plots:
-            mycls.plot().savefig(f"{outdir}/plot_{mycls.label}.png")
-            cosmological_model.plot().savefig(f"{outdir}/plot_{cosmological_model.label}.png")
-            snr_grid.plot().savefig(f"{outdir}/plot_{snr_grid.label}.png")
-            dco_population.plot().savefig(f"{outdir}/plot_{dco_population.label}.png")
+            mycls.plot().savefig(f"{mycls.outdir}/plot_{mycls.label}.png")
+            cosmological_model.plot().savefig(f"{mycls.outdir}/plot_{cosmological_model.label}.png")
+            snr_grid.plot().savefig(f"{mycls.outdir}/plot_{snr_grid.label}.png")
+            dco_population.plot().savefig(f"{mycls.outdir}/plot_{dco_population.label}.png")
         return mycls
 
     @classmethod
@@ -136,6 +144,8 @@ class DetectionMatrix:
             redshift_bins=self.redshift_bins,
             n_systems=self.n_systems,
             n_dcos=self.n_dcos,
+            sens=self.sens,
+            dcos_included=self.dcos_included,
         )
 
     @property
@@ -195,7 +205,7 @@ class DetectionMatrix:
 
     def compute_bootstrapped_rate_matrices(
             self, dco_population: BinaryPopulation, cosmological_model: CosmologicalModel,
-            snr_grid: SNRGrid, n_bootstraps=10):
+            snr_grid: SNRGrid, n_bootstraps=10, max_detectable_redshift: float = 1.0):
         """Computes bootstrapped rate matrices"""
         self.bootstrapped_rate_matrices = np.zeros((n_bootstraps, *self.rate_matrix.shape))
         for i in trange(n_bootstraps, desc="Bootstrapping rate matrices"):
@@ -204,6 +214,7 @@ class DetectionMatrix:
                 dco_population=boostrap_bbh, cosmological_model=cosmological_model, snr_grid=snr_grid,
                 chirp_mass_bins=self.chirp_mass_bins,
                 redshift_bins=self.redshift_bins,
+                max_detectable_redshift=max_detectable_redshift,
                 verbose=False
             )
 
