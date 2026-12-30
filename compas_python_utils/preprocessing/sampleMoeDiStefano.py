@@ -518,7 +518,7 @@ def parse_args(cli_args=[]):
     parser.add_argument('--nSamples', type=int, default=default_n, help='Number of samples to create')
     parser.add_argument('--m1Min', type=float, default=5, help='Minimum primary mass')
     parser.add_argument('--m1Max', type=float, default=100, help='Maximum primary mass')
-    parser.add_argument('--testing', type=bool, default=False, help='Run with testing on')
+    parser.add_argument('--testing', type=lambda value: value.lower() in ('true', '1', 'yes'), default=False, help='Run with testing on')
     return vars(parser.parse_args(args=cli_args))
 
 def main(cli_args=sys.argv[1:]):
