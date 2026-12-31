@@ -1216,7 +1216,7 @@ typedef struct SupernovaDetails {                           // Holds attributes,
 // pulsar parameters (if star becomes a Neutron Star)
 typedef struct PulsarDetails {
     double magneticField;                                   // Pulsar magnetic field strength (G)
-    double spinPeriod;                                      // Pulsar spin period (ms)
+    double spinPeriod;                                      // Pulsar spin period (s)
     double spinFrequency;                                   // Pulsar spin frequency in rads per second
     double spinDownRate;                                    // Pulsar spin down rate as time derivative of spin frequency (fdot, rad s^-2)
     double birthPeriod;                                     // Pulsar birth period (s)
