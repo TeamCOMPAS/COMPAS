@@ -1702,7 +1702,7 @@ the other is printed in any file, but not both. If both are printed then the fil
    * - COMPAS variable:
      - BaseStar::m_PulsarDetails.spinPeriod
    * - Description:
-     - Pulsar spin period (ms).
+     - Pulsar spin period (s).
    * - Header Strings:
      - Pulsar_Spin_Period, Pulsar_Spin_Period(1), Pulsar_Spin_Period(2), Pulsar_Spin_Period(SN), Pulsar_Spin_Period(CP)
 
